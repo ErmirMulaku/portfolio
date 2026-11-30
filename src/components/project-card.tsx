@@ -14,7 +14,7 @@ function primaryHost(project: Project): string {
 
 /**
  * Media block: the desktop browser frame, with the tablet and phone screenshots laid
- * over its bottom-right corner. Scan2Order (no tablet) shows its two app screens there.
+ * over its bottom-right corner. S2O (no tablet) shows its two app screens there.
  */
 function ProjectMedia({ project, compact = false }: { project: Project; compact?: boolean }) {
   const browser = project.media?.find((m) => m.type === 'browser');

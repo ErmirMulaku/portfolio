@@ -50,8 +50,8 @@ export const profile = {
 
   // About narrative — SPEC §4.7.
   about: [
-    'Results-driven Software Engineer and AI Solutions Engineer with 5+ years of experience designing, building and deploying production software across web, mobile and desktop. Proven at translating complex business requirements into scalable, secure and high-performance systems, and at owning products end to end — from architecture and API design through frontend, backend and deployment.',
-    'Brings hands-on expertise in engineering AI solutions inside real products, taking them from idea to production. Combines deep full-stack proficiency across frontend and backend with clear communication with product teams and stakeholders, and a solutions-oriented mindset.',
+    'Software engineer with 5+ years of professional experience building web applications end to end: single-page applications in Angular and React, the RESTful APIs and services behind them, and their delivery through containers and CI/CD.',
+    'My recent focus is applied and agentic AI in production: LLM agents with tool calling, retrieval-augmented generation and AI-driven automation of business processes, engineered with the validation, fallbacks, cost controls and human oversight that business use requires. I work AI-native with Claude Code every day and enjoy turning stakeholder requirements into maintainable, secure software.',
   ],
 } as const;
 
