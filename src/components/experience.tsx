@@ -162,10 +162,8 @@ export function Experience() {
     <section id="experience" className="scroll-mt-24 border-t border-border py-24 md:py-32">
       <div className="container-page">
         <Reveal>
-          <SectionLabel index="03">Experience</SectionLabel>
-          <h2 className="mt-4 max-w-2xl text-section-title font-medium text-fg">
-            From intern to full-stack ownership.
-          </h2>
+          <SectionLabel index="02">Experience</SectionLabel>
+          <h2 className="sr-only">Experience</h2>
         </Reveal>
 
         {/* Career spine: one vertical line joining every employer, newest first. */}

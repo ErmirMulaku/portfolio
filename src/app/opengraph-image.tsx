@@ -56,7 +56,7 @@ export default function OpengraphImage() {
             maxWidth: 960,
           }}
         >
-          Software engineer shipping products across web, mobile &amp; desktop.
+          Software engineer building and deploying products across web, mobile &amp; desktop.
         </div>
       </div>
 
