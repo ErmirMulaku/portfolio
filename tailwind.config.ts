@@ -46,7 +46,7 @@ const config: Config = {
       },
       fontSize: {
         // Fluid display sizes for the hero + section headings.
-        display: ['clamp(2.5rem, 6vw, 4.75rem)', { lineHeight: '1.02', letterSpacing: '-0.03em' }],
+        display: ['clamp(2rem, 4.5vw, 3.5rem)', { lineHeight: '1.02', letterSpacing: '-0.03em' }],
         'section-title': [
           'clamp(1.9rem, 3.5vw, 2.75rem)',
           { lineHeight: '1.08', letterSpacing: '-0.02em' },
