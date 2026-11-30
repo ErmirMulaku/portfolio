@@ -22,8 +22,7 @@ export function SkillCard({ category, skills, active }: SkillCardProps) {
     <motion.li
       variants={staggerItem}
       className={cn(
-        // Lift the card holding an open popover above its neighbours.
-        'relative min-w-0 has-[[data-popover-open]]:z-20',
+        'relative min-w-0',
         category.size === 'wide' && 'sm:col-span-2',
       )}
     >
