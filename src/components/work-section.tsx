@@ -8,10 +8,8 @@ export function WorkSection() {
     <section id="work" className="scroll-mt-24 py-24 md:py-32">
       <div className="container-page">
         <Reveal>
-          <SectionLabel index="01">Selected work</SectionLabel>
-          <h2 className="mt-4 max-w-2xl text-section-title font-medium text-fg">
-            Real products, shipped and live — across every platform.
-          </h2>
+          <SectionLabel index="01">Projects</SectionLabel>
+          <h2 className="sr-only">Projects</h2>
         </Reveal>
 
         {/* Featured / flagship — large cards */}

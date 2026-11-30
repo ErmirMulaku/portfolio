@@ -31,10 +31,8 @@ export function About() {
           {/* Narrative */}
           <Reveal delay={0.08}>
             <div>
-              <SectionLabel index="05">About</SectionLabel>
-              <h2 className="mt-4 text-section-title font-medium text-fg">
-                From Kosovo to Swiss production platforms.
-              </h2>
+              <SectionLabel index="04">About</SectionLabel>
+              <h2 className="sr-only">About</h2>
               <div className="mt-6 space-y-5 text-base leading-relaxed text-fg-muted md:text-lg">
                 {profile.about.map((para) => (
                   <p key={para.slice(0, 24)}>{para}</p>

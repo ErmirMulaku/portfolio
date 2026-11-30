@@ -12,7 +12,7 @@ export const siteConfig = {
   name: profile.name,
   title: `${profile.name} — Software Engineer`,
   description:
-    'Software engineer shipping products across web, mobile & desktop. 5+ years building scalable, production-ready systems — from Swiss ed-tech to a full restaurant platform spanning web, iOS, Android and desktop.',
+    'Software engineer building and deploying products across web, mobile & desktop. 5+ years building scalable, production-ready systems — from Swiss ed-tech to a full restaurant platform spanning web, iOS, Android and desktop.',
   url: SITE_URL,
   ogImage: `${SITE_URL}/opengraph-image`,
   locale: 'en_US',

@@ -3,18 +3,6 @@ export type SocialLink = {
   href: string;
 };
 
-export type Stat = {
-  value: number;
-  suffix?: string;
-  prefix?: string;
-  label: string;
-};
-
-export type ApproachPillar = {
-  title: string;
-  description: string;
-};
-
 export type Certification = {
   name: string;
   issuer: string;
@@ -34,9 +22,7 @@ export const profile = {
   availabilityNote: 'Available for work — open to remote / relocation',
 
   // Hero. NOTE: "Senior" is intentionally absent from the headline (SPEC §1).
-  headline: 'Software engineer shipping products across web, mobile & desktop.',
-  subheadline:
-    '5+ years building scalable, production-ready systems — from Swiss ed-tech to a full restaurant platform spanning web, iOS, Android and desktop. I own products end-to-end: frontend, backend, deployment, and the details in between.',
+  headline: 'Software engineer building and deploying products across web, mobile & desktop.',
 
   email: 'ermirmulaku4@gmail.com',
 
@@ -49,37 +35,6 @@ export const profile = {
   },
 
   resumeHref: '/resume.pdf',
-
-  // Compact hero stat row (SPEC §4.2).
-  stats: [
-    { value: 5, suffix: '+', label: 'Years shipping' },
-    { value: 5, label: 'Live products' },
-    { value: 4, label: 'Platforms: web · iOS · Android · desktop' },
-  ] as Stat[],
-
-  // What I do / Approach — SPEC §4.5.
-  approach: [
-    {
-      title: 'End-to-end delivery',
-      description:
-        'I own products from first commit to production — frontend, backend, deployment, and the details in between.',
-    },
-    {
-      title: 'Frontend craft',
-      description:
-        'Fast, accessible, SEO-ready interfaces with advanced React patterns and a strong bar for polish and performance.',
-    },
-    {
-      title: 'Scalable systems',
-      description:
-        'Clean, maintainable architecture built to grow — high-traffic platforms, real-time flows, and internationalized apps.',
-    },
-    {
-      title: 'Ship & maintain',
-      description:
-        'CI/CD, cloud infrastructure, and deployment workflows that keep products live, reliable, and easy to iterate on.',
-    },
-  ] as ApproachPillar[],
 
   certifications: [
     { name: 'Advanced React Component Patterns', issuer: 'Udemy', year: '2022' },
@@ -95,9 +50,8 @@ export const profile = {
 
   // About narrative — SPEC §4.7.
   about: [
-    'I’m a software engineer from Kosovo who builds complete products, not just screens. I started as an intern at Kutia, moved into frontend, and grew into full-stack ownership at eduwo / the Swiss Innovation Hub.',
-    'Since then I’ve shipped across every platform: a high-traffic Swiss ed-tech platform, a full restaurant operations system spanning web, iOS, Android and desktop, a two-sided tutoring marketplace, and enterprise sites for data-science and music companies.',
-    'I care about the whole product — accessibility, performance, internationalization, and the deployment pipeline that keeps it all running. When in doubt, I remove decoration and let the work speak.',
+    'Results-driven Software Engineer and AI Solutions Engineer with 5+ years of experience designing, building and deploying production software across web, mobile and desktop. Proven at translating complex business requirements into scalable, secure and high-performance systems, and at owning products end to end — from architecture and API design through frontend, backend and deployment.',
+    'Brings hands-on expertise in engineering AI solutions inside real products: recommendation engines, chat assistants, agents that take actions through tool calling, retrieval-based help centers and document reading from photos, all shipped with safeguards and human review. Combines deep full-stack proficiency in TypeScript, React, Next.js, Node.js and Laravel with clear communication with product teams and stakeholders, and a solutions-oriented mindset.',
   ],
 } as const;
 

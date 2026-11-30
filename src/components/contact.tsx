@@ -81,7 +81,7 @@ export function Contact() {
     <section id="contact" className="scroll-mt-24 border-t border-border py-24 md:py-32">
       <div className="container-page">
         <Reveal>
-          <SectionLabel index="06">Contact</SectionLabel>
+          <SectionLabel index="05">Contact</SectionLabel>
           <h2 className="mt-4 max-w-3xl text-balance text-section-title font-medium text-fg">
             Have a product to build across web, mobile, or desktop? Let’s talk.
           </h2>

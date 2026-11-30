@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react';
 import { profile } from '@/content/profile';
-import { StatCounter } from '@/components/ui/stat-counter';
 import { EASE_OUT } from '@/lib/motion';
 
 export function Hero() {
@@ -44,14 +43,6 @@ export function Hero() {
             {profile.headline}
           </motion.h1>
 
-          {/* Sub-headline */}
-          <motion.p
-            variants={item}
-            className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-fg-muted md:text-xl"
-          >
-            {profile.subheadline}
-          </motion.p>
-
           {/* CTAs */}
           <motion.div variants={item} className="mt-9 flex flex-wrap items-center gap-3">
             <a
@@ -85,24 +76,6 @@ export function Hero() {
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           </motion.div>
-
-          {/* Stat row */}
-          <motion.dl
-            variants={item}
-            className="mt-14 flex flex-col gap-6 border-t border-border pt-8 sm:flex-row sm:flex-wrap sm:gap-x-12"
-          >
-            {profile.stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col gap-1">
-                <dt className="sr-only">{stat.label}</dt>
-                <dd className="font-sans text-3xl font-semibold text-fg">
-                  <StatCounter value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
-                </dd>
-                <span className="max-w-[16rem] font-mono text-xs uppercase tracking-wider text-fg-subtle">
-                  {stat.label}
-                </span>
-              </div>
-            ))}
-          </motion.dl>
         </motion.div>
       </div>
     </section>

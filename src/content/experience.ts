@@ -33,12 +33,12 @@ export const experience: Employer[] = [
     projectSlug: 'eduwo',
     roles: [
       {
-        title: 'Software Engineer',
+        title: 'Software Engineer & AI Solutions Engineer',
         start: 'Jul 2025',
         end: 'Nov 2026',
         highlights: [
-          'Ship production React 19 / Next.js 15 features on a Swiss education marketplace serving **20,000+ users**, across four locales with SSR and PWA support.',
-          'Built the customer-facing AI end to end: a **FAISS vector-search service** and a recommendation chatbot, plus OpenAI-powered content generation in the admin.',
+          'Ship production React 19 / Next.js 15 features on a Swiss education marketplace, across four locales with SSR and PWA support.',
+          'Built the platform’s **AI solutions** end to end: course matching that recommends the right courses, a chat assistant that answers learners’ questions, and AI course creation and writing help in the CRM.',
           'Design, build and document Laravel REST APIs — auth, queued jobs, transactional email — consumed by the web app, the admin and native clients.',
           'Own quality and uptime for what I ship: Jest, Playwright E2E, pre-commit gates and production monitoring.',
         ],

@@ -20,7 +20,7 @@ export function SkillsSection() {
     <section id="skills" className="scroll-mt-24 border-t border-border py-24 md:py-32">
       <div className="container-page">
         <Reveal>
-          <SectionLabel index="04">Skills &amp; stack</SectionLabel>
+          <SectionLabel index="03">Skills &amp; stack</SectionLabel>
           <h2 className="mt-4 max-w-2xl text-section-title font-medium text-fg">
             Full-stack, from interface to infrastructure.
           </h2>

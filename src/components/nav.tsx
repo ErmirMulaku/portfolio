@@ -1,16 +1,17 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { FileText, Github, Linkedin, Menu, X } from 'lucide-react';
 import { profile } from '@/content/profile';
 import { cn } from '@/lib/utils';
 
 const NAV_LINKS = [
-  { label: 'Work', href: '#work' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Projects', href: '/#work' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Skills', href: '/#skills' },
+  { label: 'About', href: '/#about' },
+  { label: 'Contact', href: '/#contact' },
 ];
 
 export function Nav() {
@@ -50,24 +51,24 @@ export function Nav() {
       )}
     >
       <nav className="container-page flex h-16 items-center justify-between" aria-label="Primary">
-        <a
-          href="#top"
+        <Link
+          href="/#top"
           className="group flex items-center gap-2 font-mono text-sm font-semibold tracking-tight"
           aria-label={`${profile.name} — home`}
         >
           <span className="grid size-8 place-items-center rounded-md border border-border-strong bg-surface text-accent transition-colors group-hover:border-accent">
             {profile.monogram}
           </span>
-        </a>
+        </Link>
 
         {/* Desktop links */}
         <div className="hidden items-center gap-8 md:flex">
           <ul className="flex items-center gap-7 text-sm text-fg-muted">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="link-underline transition-colors hover:text-fg">
+                <Link href={link.href} className="link-underline transition-colors hover:text-fg">
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -107,13 +108,13 @@ export function Nav() {
           <ul className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
                   className="block py-3 text-lg text-fg-muted transition-colors hover:text-fg"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

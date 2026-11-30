@@ -3,13 +3,17 @@ import { ImageIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 type DeviceFrameProps = {
-  variant: 'browser' | 'phone';
+  variant: 'browser' | 'tablet' | 'phone';
   /** Host shown in the browser URL bar, e.g. "eduwo.ch". */
   host?: string;
   /** Screenshot path under /public. When set, the real image renders in the frame. */
   src?: string;
   /** Accessible description / alt text for the preview. */
   label: string;
+  /** next/image `sizes` override, for frames rendered wider than on the cards. */
+  sizes?: string;
+  /** Thin bezel and small corners, for tablet/phone frames shrunk onto a card. */
+  small?: boolean;
   className?: string;
 };
 
@@ -19,27 +23,80 @@ type DeviceFrameProps = {
  * ratio — never a broken <img>.
  */
 
-export function DeviceFrame({ variant, host, src, label, className }: DeviceFrameProps) {
+export function DeviceFrame({
+  variant,
+  host,
+  src,
+  label,
+  sizes,
+  small = false,
+  className,
+}: DeviceFrameProps) {
+  if (variant === 'tablet') {
+    return (
+      <div
+        role={src ? undefined : 'img'}
+        aria-label={src ? undefined : label}
+        className={cn(
+          'relative mx-auto aspect-[41/59] w-full max-w-[360px] border border-border-strong',
+          'bg-bg-elevated shadow-2xl shadow-black/40',
+          small ? 'rounded-[0.9rem] p-1.5' : 'rounded-[1.75rem] p-2.5',
+          className,
+        )}
+      >
+        <div
+          className={cn(
+            'relative h-full w-full overflow-hidden bg-surface',
+            small ? 'rounded-[0.55rem]' : 'rounded-[1.25rem]',
+          )}
+        >
+          {src ? (
+            <Image
+              src={src}
+              alt={label}
+              fill
+              sizes={sizes ?? '(max-width: 768px) 60vw, 360px'}
+              className="object-cover object-top"
+            />
+          ) : (
+            <PlaceholderBody host={host} />
+          )}
+        </div>
+      </div>
+    );
+  }
+
   if (variant === 'phone') {
     return (
       <div
         role={src ? undefined : 'img'}
         aria-label={src ? undefined : label}
         className={cn(
-          'relative mx-auto aspect-[9/19] w-full max-w-[220px] rounded-[2rem] border border-border-strong',
-          'bg-bg-elevated p-2 shadow-2xl shadow-black/40',
+          'relative mx-auto aspect-[9/19] w-full max-w-[220px] border border-border-strong',
+          'bg-bg-elevated shadow-2xl shadow-black/40',
+          small ? 'rounded-[0.9rem] p-1' : 'rounded-[2rem] p-2',
           className,
         )}
       >
-        <div className="relative h-full w-full overflow-hidden rounded-[1.5rem] bg-surface">
+        <div
+          className={cn(
+            'relative h-full w-full overflow-hidden bg-surface',
+            small ? 'rounded-[0.65rem]' : 'rounded-[1.5rem]',
+          )}
+        >
           {/* Notch */}
-          <div className="absolute left-1/2 top-2 z-10 h-1.5 w-16 -translate-x-1/2 rounded-full bg-black/60" />
+          <div
+            className={cn(
+              'absolute left-1/2 z-10 -translate-x-1/2 rounded-full bg-black/60',
+              small ? 'top-1 h-1 w-[35%]' : 'top-2 h-1.5 w-16',
+            )}
+          />
           {src ? (
             <Image
               src={src}
               alt={label}
               fill
-              sizes="(max-width: 768px) 40vw, 220px"
+              sizes={sizes ?? '(max-width: 768px) 40vw, 220px'}
               className="object-cover object-top"
             />
           ) : (
@@ -76,7 +133,7 @@ export function DeviceFrame({ variant, host, src, label, className }: DeviceFram
             src={src}
             alt={label}
             fill
-            sizes="(max-width: 1024px) 100vw, 600px"
+            sizes={sizes ?? '(max-width: 1024px) 100vw, 600px'}
             className="object-cover object-top"
           />
         ) : (
