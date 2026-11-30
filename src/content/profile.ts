@@ -51,7 +51,7 @@ export const profile = {
   // About narrative — SPEC §4.7.
   about: [
     'Results-driven Software Engineer and AI Solutions Engineer with 5+ years of experience designing, building and deploying production software across web, mobile and desktop. Proven at translating complex business requirements into scalable, secure and high-performance systems, and at owning products end to end — from architecture and API design through frontend, backend and deployment.',
-    'Brings hands-on expertise in engineering AI solutions inside real products: recommendation engines, chat assistants, agents that take actions through tool calling, retrieval-based help centers and document reading from photos, all shipped with safeguards and human review. Combines deep full-stack proficiency in TypeScript, React, Next.js, Node.js and Laravel with clear communication with product teams and stakeholders, and a solutions-oriented mindset.',
+    'Brings hands-on expertise in engineering AI solutions inside real products, taking them from idea to production. Combines deep full-stack proficiency across frontend and backend with clear communication with product teams and stakeholders, and a solutions-oriented mindset.',
   ],
 } as const;
 
