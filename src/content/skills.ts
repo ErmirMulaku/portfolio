@@ -13,23 +13,18 @@ import {
  * this file. Nothing invented: every entry is on the résumé or in projects.ts.
  *
  * To add a skill, add one line to `skills`, e.g.
- *   { name: 'Vitest', category: 'testing', level: 'experienced' },
- * Add `usedIn` (project slugs from projects.ts) to give the chip a "Where I used it" popover.
+ *   { name: 'Vitest', category: 'testing' },
  */
-
-export type SkillLevel = 'daily' | 'experienced' | 'familiar';
 
 export type SkillCategoryId =
   'frontend' | 'backend' | 'mobile' | 'data' | 'testing' | 'cloud';
 
-/** Slugs of projects in projects.ts — chips link to `#<slug>` in the work section. */
+/** Slugs of projects in projects.ts — used to link an employer to its project card. */
 export type ProjectSlug = 'eduwo' | 'scan2order' | 'tutorhub' | 'spicy-analytics' | 'three60-music';
 
 export type Skill = {
   name: string;
   category: SkillCategoryId;
-  level: SkillLevel;
-  usedIn?: ProjectSlug[];
 };
 
 export type SkillCategory = {
@@ -41,12 +36,6 @@ export type SkillCategory = {
   icon: LucideIcon;
   /** Wide cards span two bento columns (tablet + desktop). */
   size: 'wide' | 'narrow';
-};
-
-export const levelLabels: Record<SkillLevel, string> = {
-  daily: 'Use daily',
-  experienced: 'Experienced',
-  familiar: 'Familiar',
 };
 
 // Order = bento order. Desktop rows: [frontend, backend] [mobile, data, testing, cloud].
@@ -101,51 +90,42 @@ export const skillCategories: SkillCategory[] = [
   },
 ];
 
-const ALL_WEB: ProjectSlug[] = [
-  'eduwo',
-  'scan2order',
-  'tutorhub',
-  'spicy-analytics',
-  'three60-music',
-];
-
 // One line per skill — frameworks and tools only, no concepts or practices.
 // prettier-ignore
 export const skills: Skill[] = [
   // Frontend
-  { name: 'React', category: 'frontend', level: 'daily', usedIn: ALL_WEB },
-  { name: 'Next.js', category: 'frontend', level: 'daily', usedIn: ALL_WEB },
-  { name: 'Angular', category: 'frontend', level: 'experienced', usedIn: ['tutorhub'] },
-  { name: 'Vue.js', category: 'frontend', level: 'familiar' },
+  { name: 'React', category: 'frontend' },
+  { name: 'Next.js', category: 'frontend' },
+  { name: 'Angular', category: 'frontend' },
+  { name: 'Vue.js', category: 'frontend' },
 
   // Backend
-  { name: 'Node.js', category: 'backend', level: 'daily' },
-  { name: 'NestJS', category: 'backend', level: 'experienced', usedIn: ['tutorhub'] },
-  { name: 'Laravel', category: 'backend', level: 'experienced' },
-  { name: 'Phoenix', category: 'backend', level: 'familiar', usedIn: ['tutorhub'] },
-  { name: 'C#', category: 'backend', level: 'familiar' },
-  { name: 'Java', category: 'backend', level: 'familiar' },
+  { name: 'Node.js', category: 'backend' },
+  { name: 'NestJS', category: 'backend' },
+  { name: 'Laravel', category: 'backend' },
+  { name: 'C#', category: 'backend' },
+  { name: 'Java', category: 'backend' },
 
   // Mobile & desktop
-  { name: 'React Native', category: 'mobile', level: 'experienced', usedIn: ['scan2order'] },
-  { name: 'Electron', category: 'mobile', level: 'experienced', usedIn: ['scan2order'] },
+  { name: 'React Native', category: 'mobile' },
+  { name: 'Electron', category: 'mobile' },
 
   // Databases
-  { name: 'PostgreSQL', category: 'data', level: 'experienced', usedIn: ['tutorhub'] },
-  { name: 'MySQL', category: 'data', level: 'experienced' },
-  { name: 'MariaDB', category: 'data', level: 'experienced' },
-  { name: 'Prisma', category: 'data', level: 'experienced' },
+  { name: 'PostgreSQL', category: 'data' },
+  { name: 'MySQL', category: 'data' },
+  { name: 'MariaDB', category: 'data' },
+  { name: 'Prisma', category: 'data' },
 
   // Testing
-  { name: 'Jest', category: 'testing', level: 'experienced' },
-  { name: 'Playwright', category: 'testing', level: 'experienced' },
-  { name: 'Cypress', category: 'testing', level: 'experienced' },
+  { name: 'Jest', category: 'testing' },
+  { name: 'Playwright', category: 'testing' },
+  { name: 'Cypress', category: 'testing' },
 
   // Cloud & DevOps
-  { name: 'AWS', category: 'cloud', level: 'experienced' },
-  { name: 'Vercel', category: 'cloud', level: 'daily', usedIn: ['scan2order', 'tutorhub'] },
-  { name: 'Docker', category: 'cloud', level: 'experienced' },
-  { name: 'GitHub Actions', category: 'cloud', level: 'daily' },
+  { name: 'AWS', category: 'cloud' },
+  { name: 'Vercel', category: 'cloud' },
+  { name: 'Docker', category: 'cloud' },
+  { name: 'GitHub Actions', category: 'cloud' },
 ];
 
 export function skillsIn(category: SkillCategoryId): Skill[] {
