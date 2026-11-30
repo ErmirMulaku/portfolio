@@ -50,8 +50,8 @@ export const experience: Employer[] = [
         end: 'Jul 2025',
         duration: '4 yrs',
         highlights: [
-          'Built complex single-page applications with React, Redux Toolkit and TypeScript, with a hard bar on performance and UX detail; tracked **Core Web Vitals**.',
-          'Ran **A/B tests** and product analytics, using production data to decide what to build and fix next.',
+          'Built complex single-page applications with React, Redux Toolkit and TypeScript, with a hard bar on performance and UX detail.',
+          'Implemented **A/B tests** in the frontend, building the variants and wiring up product analytics so production data decided what to build and fix next.',
           'Designed REST API contracts with backend and native consumers, and built Next.js API routes as a BFF layer.',
           'Implemented interfaces from scratch in SCSS — responsive layouts, animation, charts, maps and PWA.',
         ],
