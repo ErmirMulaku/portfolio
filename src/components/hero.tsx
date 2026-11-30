@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react';
 import { profile } from '@/content/profile';
 import { EASE_OUT } from '@/lib/motion';
+import { HeroTerminal } from './hero-terminal';
 
 export function Hero() {
   const prefersReduced = useReducedMotion();
@@ -22,7 +23,7 @@ export function Hero() {
 
   return (
     <section id="top" className="relative pt-32 md:pt-40">
-      <div className="container-page">
+      <div className="container-page grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)]">
         <motion.div variants={container} initial="hidden" animate="visible" className="max-w-4xl">
           {/* Availability status */}
           <motion.div variants={item}>
@@ -77,6 +78,11 @@ export function Hero() {
             </a>
           </motion.div>
         </motion.div>
+
+        {/* Right-side visual — fills the empty half on wide screens; hidden on small ones. */}
+        <div className="hidden lg:block">
+          <HeroTerminal />
+        </div>
       </div>
     </section>
   );
