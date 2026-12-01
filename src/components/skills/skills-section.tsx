@@ -34,9 +34,9 @@ export function SkillsSection() {
           {highlighted ? `Highlighting ${highlighted.title}` : ''}
         </p>
 
-        {/* Bento: 1 col on mobile, 2 on tablet, 4 on desktop; wide cards span 2. Dense flow fills the tablet gap a wide card leaves. */}
+        {/* Bento: 1 col on mobile, 2 on tablet, 4 on desktop; wide cards span 2. */}
         <motion.ul
-          className="mt-8 grid gap-4 sm:grid-flow-dense sm:grid-cols-2 lg:grid-cols-4"
+          className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
           variants={staggerContainer}
           initial={prefersReduced ? false : 'hidden'}
           whileInView="visible"

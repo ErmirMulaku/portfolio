@@ -24,6 +24,7 @@ export function SkillCard({ category, skills, active }: SkillCardProps) {
       className={cn(
         'relative min-w-0',
         category.size === 'wide' && 'sm:col-span-2',
+        category.size === 'full' && 'sm:col-span-2 lg:col-span-4',
       )}
     >
       <article
