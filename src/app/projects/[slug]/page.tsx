@@ -10,6 +10,7 @@ import {
   type Project,
 } from '@/content/projects';
 import { DeviceFrame } from '@/components/ui/device-frame';
+import { LearningBadge } from '@/components/ui/learning-badge';
 import { PlatformBadgeRow } from '@/components/ui/platform-badge';
 import { ProjectLinks } from '@/components/ui/project-links';
 import { Reveal } from '@/components/ui/reveal';
@@ -123,6 +124,14 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
 function ProjectHeader({ project }: { project: Project }) {
   return (
     <header className="mt-10 max-w-3xl">
+      {project.learning ? (
+        <div className="mb-6">
+          <LearningBadge />
+          <p className="mt-3 text-sm text-fg-muted">
+            Tutors and reviews on the live marketplace are sample data.
+          </p>
+        </div>
+      ) : null}
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
         <h1 className="font-sans text-4xl font-semibold tracking-tight text-fg md:text-6xl">
           {project.name}

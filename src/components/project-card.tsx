@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Check, Sparkles } from 'lucide-react';
 import { CARD_STACK_LIMIT, projectHref, type Project } from '@/content/projects';
 import { DeviceFrame } from '@/components/ui/device-frame';
+import { LearningBadge } from '@/components/ui/learning-badge';
 import { PlatformBadgeRow } from '@/components/ui/platform-badge';
 import { ProjectLinks } from '@/components/ui/project-links';
 import { TechTag } from '@/components/ui/tech-tag';
@@ -165,6 +166,7 @@ export function FeaturedProjectCard({ project, index }: { project: Project; inde
             {project.timeframe ? (
               <span className="font-mono text-xs text-fg-subtle">{project.timeframe}</span>
             ) : null}
+            {project.learning ? <LearningBadge /> : null}
           </div>
 
           <p className="mt-1 font-mono text-xs uppercase tracking-wider text-accent">
