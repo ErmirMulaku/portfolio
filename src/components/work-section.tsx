@@ -1,4 +1,4 @@
-import { compactProjects, featuredProjects } from '@/content/projects';
+import { compactProjects, featuredProjects, learningProjects } from '@/content/projects';
 import { FeaturedProjectCard, CompactProjectCard } from '@/components/project-card';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionLabel } from '@/components/ui/section-label';
@@ -29,6 +29,24 @@ export function WorkSection() {
             </Reveal>
           ))}
         </div>
+
+        {/* Learning projects — last, large cards so their AI highlights still show */}
+        {learningProjects.length ? (
+          <div className="mt-16 md:mt-20">
+            <Reveal>
+              <h3 className="font-mono text-xs uppercase tracking-wider text-fg-subtle">
+                Learning project
+              </h3>
+            </Reveal>
+            <div className="mt-6 flex flex-col gap-8 md:gap-10">
+              {learningProjects.map((project, i) => (
+                <Reveal key={project.slug} y={28}>
+                  <FeaturedProjectCard project={project} index={featuredProjects.length + i} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

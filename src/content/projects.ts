@@ -54,6 +54,8 @@ export type Project = {
   aiHighlights?: string[]; // 2–3 short lines for the card's AI row; full list is aiSolutions
   platforms: Platform[];
   featured: boolean; // flagship => larger card
+  /** Personal learning project, not client or employer work. */
+  learning?: boolean;
   links: ProjectLink[];
   media?: ProjectMedia[];
 };
@@ -222,108 +224,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'tutorhub',
-    name: 'TutorHub',
-    tagline: 'Booking platform with an AI agent.',
-    role: 'Full-stack',
-    summary:
-      'A tutoring booking platform with an agentic AI assistant that answers from the help center and completes bookings through tool calling, behind an AI gateway on Amazon Bedrock. The tutor dashboard is an Angular single-page application on a service-based NestJS backend, shipped as containers through CI/CD.',
-    highlights: [
-      'Angular SPA tutor dashboard (NgRx, RxJS)',
-      'Automated unit and end-to-end tests',
-      'NestJS API over REST (OpenAPI), GraphQL and gRPC',
-      'Elixir notification service fed by Kafka events',
-      'Docker images deployed to AWS ECS Fargate',
-      'GitHub Actions with OIDC, a migration gate and smoke checks',
-    ],
-    stack: [
-      'Angular',
-      'NgRx',
-      'NestJS',
-      'PostgreSQL',
-      'Amazon Bedrock',
-      'Docker',
-      'AWS',
-      'GitHub Actions',
-      'GraphQL',
-      'gRPC',
-      'Kafka',
-      'Elixir',
-    ],
-    aiHighlights: [
-      'One assistant answers from the help center (RAG) and completes bookings through tool calling',
-      'Tools run on the server, and every write needs the user’s confirmation first',
-      'AI gateway on Amazon Bedrock: rate limits, token budgets, fallback model and cost log',
-    ],
-    aiSolutions: [
-      {
-        name: 'AI chat assistant',
-        description:
-          'One chat that answers questions and books lessons: it searches tutors, checks availability, and books, lists or cancels lessons through tool calling.',
-      },
-      {
-        name: 'Confirm before booking',
-        description:
-          'Bookings and cancellations wait for the user’s OK, using a single-use token that expires in 5 minutes.',
-      },
-      {
-        name: 'Help center answers (RAG)',
-        description:
-          'Answers from the help articles using Titan embeddings and S3 Vectors, and says it doesn’t know when nothing matches.',
-      },
-      {
-        name: 'AI gateway',
-        description:
-          'One entry point to AWS Bedrock with model fallback, streaming, rate limits, token budgets, caching and cost logging.',
-      },
-      {
-        name: 'Claude Code plugin',
-        description: 'A commit-message command and a code-review agent for the monorepo.',
-      },
-    ],
-    platforms: ['web'],
-    featured: true,
-    links: [
-      {
-        label: 'Marketplace',
-        href: 'https://tutorhub-marketplace.vercel.app/en',
-        kind: 'live',
-      },
-      {
-        label: 'Tutor dashboard',
-        href: 'https://tutorhub-dashboard-nine.vercel.app/',
-        kind: 'dashboard',
-      },
-      {
-        label: 'Storybook',
-        href: 'https://tutorhub-storybook.vercel.app/',
-        kind: 'storybook',
-      },
-      {
-        label: 'npm: tutorhub-slot-engine',
-        href: 'https://www.npmjs.com/package/tutorhub-slot-engine',
-        kind: 'npm',
-      },
-    ],
-    media: [
-      {
-        type: 'browser',
-        src: '/screenshots/tutorhub.png',
-        alt: 'Screenshot of the TutorHub tutoring marketplace.',
-      },
-      {
-        type: 'tablet',
-        src: '/screenshots/tutorhub-tablet.png',
-        alt: 'The TutorHub tutoring marketplace on a tablet.',
-      },
-      {
-        type: 'phone',
-        src: '/screenshots/tutorhub-mobile.png',
-        alt: 'The TutorHub tutoring marketplace on a phone.',
-      },
-    ],
-  },
-  {
     slug: 'spicy-analytics',
     name: 'Spicy Analytics',
     tagline:
@@ -404,13 +304,119 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: 'tutorhub',
+    name: 'TutorHub',
+    tagline: 'Learning project: a booking platform with an AI agent.',
+    role: 'Full-stack',
+    summary:
+      'A personal learning project: a full-stack tutoring marketplace I built to learn and practise backend architecture. A tutoring booking platform with an agentic AI assistant that answers from the help center and completes bookings through tool calling, behind an AI gateway on Amazon Bedrock. The tutor dashboard is an Angular single-page application on a service-based NestJS backend, shipped as containers through CI/CD.',
+    highlights: [
+      'Angular SPA tutor dashboard (NgRx, RxJS)',
+      'Automated unit and end-to-end tests',
+      'NestJS API over REST (OpenAPI), GraphQL and gRPC',
+      'Elixir notification service fed by Kafka events',
+      'Docker images deployed to AWS ECS Fargate',
+      'GitHub Actions with OIDC, a migration gate and smoke checks',
+    ],
+    stack: [
+      'Angular',
+      'NgRx',
+      'NestJS',
+      'PostgreSQL',
+      'Amazon Bedrock',
+      'Docker',
+      'AWS',
+      'GitHub Actions',
+      'GraphQL',
+      'gRPC',
+      'Kafka',
+      'Elixir',
+    ],
+    aiHighlights: [
+      'One assistant answers from the help center (RAG) and completes bookings through tool calling',
+      'Tools run on the server, and every write needs the user’s confirmation first',
+      'AI gateway on Amazon Bedrock: rate limits, token budgets, fallback model and cost log',
+    ],
+    aiSolutions: [
+      {
+        name: 'AI chat assistant',
+        description:
+          'One chat that answers questions and books lessons: it searches tutors, checks availability, and books, lists or cancels lessons through tool calling.',
+      },
+      {
+        name: 'Confirm before booking',
+        description:
+          'Bookings and cancellations wait for the user’s OK, using a single-use token that expires in 5 minutes.',
+      },
+      {
+        name: 'Help center answers (RAG)',
+        description:
+          'Answers from the help articles using Titan embeddings and S3 Vectors, and says it doesn’t know when nothing matches.',
+      },
+      {
+        name: 'AI gateway',
+        description:
+          'One entry point to AWS Bedrock with model fallback, streaming, rate limits, token budgets, caching and cost logging.',
+      },
+      {
+        name: 'Claude Code plugin',
+        description: 'A commit-message command and a code-review agent for the monorepo.',
+      },
+    ],
+    platforms: ['web'],
+    featured: true,
+    learning: true,
+    links: [
+      {
+        label: 'Marketplace (demo)',
+        href: 'https://tutorhub-marketplace.vercel.app/en',
+        kind: 'live',
+      },
+      {
+        label: 'Tutor dashboard',
+        href: 'https://tutorhub-dashboard-nine.vercel.app/',
+        kind: 'dashboard',
+      },
+      {
+        label: 'Storybook',
+        href: 'https://tutorhub-storybook.vercel.app/',
+        kind: 'storybook',
+      },
+      {
+        label: 'npm: tutorhub-slot-engine',
+        href: 'https://www.npmjs.com/package/tutorhub-slot-engine',
+        kind: 'npm',
+      },
+    ],
+    media: [
+      {
+        type: 'browser',
+        src: '/screenshots/tutorhub.png',
+        alt: 'Screenshot of the TutorHub tutoring marketplace.',
+      },
+      {
+        type: 'tablet',
+        src: '/screenshots/tutorhub-tablet.png',
+        alt: 'The TutorHub tutoring marketplace on a tablet.',
+      },
+      {
+        type: 'phone',
+        src: '/screenshots/tutorhub-mobile.png',
+        alt: 'The TutorHub tutoring marketplace on a phone.',
+      },
+    ],
+  },
 ];
 
 /** Featured (flagship) projects render first as large cards. */
-export const featuredProjects = projects.filter((p) => p.featured);
+export const featuredProjects = projects.filter((p) => p.featured && !p.learning);
 
 /** Remaining projects render as compact cards. */
-export const compactProjects = projects.filter((p) => !p.featured);
+export const compactProjects = projects.filter((p) => !p.featured && !p.learning);
+
+/** Learning projects render last, after the client and employer work. */
+export const learningProjects = projects.filter((p) => p.learning);
 
 /** Number of stack tags a card shows; the detail page lists them all. */
 export const CARD_STACK_LIMIT = 6;
