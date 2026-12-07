@@ -29,7 +29,6 @@ export const metadata: Metadata = {
     'Web',
     'Mobile',
     'Desktop',
-    'Kosovo',
   ],
   alternates: { canonical: '/' },
   openGraph: {

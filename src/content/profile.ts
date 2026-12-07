@@ -17,7 +17,6 @@ export const profile = {
   name: 'Ermir Mulaku',
   monogram: 'EM',
   role: 'Software Engineer',
-  location: 'Pristina, Kosovo',
   availableForWork: true,
   availabilityNote: 'Available for work — open to remote / relocation',
 

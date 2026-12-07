@@ -118,6 +118,11 @@ export const projects: Project[] = [
         description: 'Finds new and cancelled courses on partner school websites.',
       },
       {
+        name: 'AI development workflow',
+        description:
+          'Co-built with the lead engineer: Claude Code agents implement issues as pull requests, locally, via @claude in GitHub and overnight. About 220 AI-written PRs reviewed and merged.',
+      },
+      {
         name: 'AI writing help',
         description: 'Drafts course content and emails inside the CRM.',
       },

@@ -67,8 +67,6 @@ export default function OpengraphImage() {
           <div style={{ width: 12, height: 12, borderRadius: 999, background: '#2dd4bf' }} />
           Available for work
         </div>
-        <div>·</div>
-        <div>Pristina, Kosovo</div>
       </div>
     </div>,
     { ...size },
