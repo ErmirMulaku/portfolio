@@ -118,8 +118,7 @@ function EmployerCard({ employer }: { employer: Employer }) {
       {/* Company */}
       <header className="lg:sticky lg:top-28 lg:self-start">
         <h3 className="text-2xl font-semibold tracking-tight text-fg">{employer.company}</h3>
-        <p className="mt-1 text-sm text-fg-muted">{employer.location}</p>
-        <p className="mt-3 font-mono text-xs text-accent">
+        <p className="mt-1 font-mono text-xs text-accent">
           {oldest.start} – {newest.end ?? 'Present'}
         </p>
         {employer.projectSlug ? (

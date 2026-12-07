@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { MapPin } from 'lucide-react';
 import { profile } from '@/content/profile';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionLabel } from '@/components/ui/section-label';
@@ -20,10 +19,6 @@ export function About() {
                   sizes="(max-width: 1024px) 100vw, 400px"
                   className="object-cover object-center"
                 />
-                <div className="bg-bg/80 absolute inset-x-0 bottom-0 flex items-center gap-2 border-t border-border px-4 py-3 backdrop-blur">
-                  <MapPin className="size-4 text-accent" aria-hidden="true" />
-                  <span className="font-mono text-xs text-fg-muted">{profile.location}</span>
-                </div>
               </div>
             </div>
           </Reveal>

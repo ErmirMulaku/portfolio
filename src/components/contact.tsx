@@ -4,7 +4,6 @@ import {
   Github,
   Linkedin,
   Mail,
-  MapPin,
   type LucideIcon,
 } from 'lucide-react';
 import { profile } from '@/content/profile';
@@ -36,7 +35,6 @@ const channels: Channel[] = [
     external: true,
   },
   { label: 'Résumé', value: 'PDF', icon: FileText, href: profile.resumeHref, external: true },
-  { label: 'Based in', value: `${profile.location} · CET`, icon: MapPin },
 ];
 
 function ChannelRow({ channel }: { channel: Channel }) {

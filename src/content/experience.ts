@@ -19,7 +19,6 @@ export type Role = {
 
 export type Employer = {
   company: string;
-  location: string;
   /** Links the company to its card in the work section. */
   projectSlug?: ProjectSlug;
   /** Most recent role first. */
@@ -29,7 +28,6 @@ export type Employer = {
 export const experience: Employer[] = [
   {
     company: 'eduwo',
-    location: 'Prishtina, Kosovo · Hybrid',
     projectSlug: 'eduwo',
     roles: [
       {
@@ -72,7 +70,6 @@ export const experience: Employer[] = [
   },
   {
     company: 'Kutia',
-    location: 'Prishtina, Kosovo',
     roles: [
       {
         title: 'Intern Front-End Developer',
