@@ -1,5 +1,4 @@
 import {
-  BrainCircuit,
   Cloud,
   Database,
   FlaskConical,
@@ -17,8 +16,7 @@ import {
  *   { name: 'Vitest', category: 'testing' },
  */
 
-export type SkillCategoryId =
-  'ai' | 'frontend' | 'backend' | 'mobile' | 'data' | 'testing' | 'cloud';
+export type SkillCategoryId = 'frontend' | 'backend' | 'mobile' | 'data' | 'testing' | 'cloud';
 
 /** Slugs of projects in projects.ts — used to link an employer to its project card. */
 export type ProjectSlug = 'eduwo' | 'scan2order' | 'tutorhub' | 'spicy-analytics' | 'three60-music';
@@ -33,82 +31,52 @@ export type SkillCategory = {
   title: string;
   /** Short label for the filter pill. */
   filterLabel: string;
-  description: string;
   icon: LucideIcon;
-  /** Wide cards span two bento columns (tablet + desktop); full cards span the whole row. */
-  size: 'full' | 'wide' | 'narrow';
 };
 
-// Order = bento order. Desktop rows: [ai] [frontend, backend] [mobile, data, testing, cloud].
+// Order = carousel order.
 export const skillCategories: SkillCategory[] = [
-  {
-    id: 'ai',
-    title: 'AI',
-    filterLabel: 'AI',
-    description: 'Models, platforms and tools behind the AI features I ship.',
-    icon: BrainCircuit,
-    size: 'full',
-  },
   {
     id: 'frontend',
     title: 'Frontend',
     filterLabel: 'Frontend',
-    description: 'Frameworks for fast, accessible, multilingual interfaces.',
     icon: PanelsTopLeft,
-    size: 'wide',
   },
   {
     id: 'backend',
     title: 'Backend',
     filterLabel: 'Backend',
-    description: 'Runtimes and frameworks behind the APIs and services.',
     icon: Server,
-    size: 'wide',
   },
   {
     id: 'mobile',
     title: 'Mobile & desktop',
     filterLabel: 'Mobile',
-    description: 'Cross-platform apps for the App Store, Google Play and desktop.',
     icon: MonitorSmartphone,
-    size: 'narrow',
   },
   {
     id: 'data',
     title: 'Databases',
     filterLabel: 'Databases',
-    description: 'Relational databases and the ORM on top.',
     icon: Database,
-    size: 'narrow',
   },
   {
     id: 'testing',
     title: 'Testing',
     filterLabel: 'Testing',
-    description: 'Unit, component and end-to-end test frameworks.',
     icon: FlaskConical,
-    size: 'narrow',
   },
   {
     id: 'cloud',
     title: 'Cloud & DevOps',
     filterLabel: 'Cloud',
-    description: 'Where products are built, deployed and hosted.',
     icon: Cloud,
-    size: 'narrow',
   },
 ];
 
 // One line per skill — frameworks and tools only, no concepts or practices.
 // prettier-ignore
 export const skills: Skill[] = [
-  // AI
-  { name: 'OpenAI', category: 'ai' },
-  { name: 'Amazon Bedrock', category: 'ai' },
-  { name: 'Claude', category: 'ai' },
-  { name: 'Claude Code', category: 'ai' },
-  { name: 'GitHub Copilot', category: 'ai' },
-
   // Frontend
   { name: 'React', category: 'frontend' },
   { name: 'Next.js', category: 'frontend' },
