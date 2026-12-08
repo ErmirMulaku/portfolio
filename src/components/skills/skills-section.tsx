@@ -1,8 +1,8 @@
 'use client';
 
-import { Award, GraduationCap } from 'lucide-react';
+import { Award, ChevronLeft, ChevronRight, GraduationCap } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { profile } from '@/content/profile';
 import { skillCategories, skillsIn } from '@/content/skills';
 import { staggerContainer } from '@/lib/motion';
@@ -15,6 +15,46 @@ export function SkillsSection() {
   const [filter, setFilter] = useState<SkillFilter>('all');
   const prefersReduced = useReducedMotion();
   const highlighted = skillCategories.find((c) => c.id === filter);
+  const trackRef = useRef<HTMLUListElement>(null);
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
+
+  const updateEdges = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    setCanPrev(track.scrollLeft > 1);
+    setCanNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 1);
+  }, []);
+
+  useEffect(() => {
+    updateEdges();
+    window.addEventListener('resize', updateEdges);
+    return () => window.removeEventListener('resize', updateEdges);
+  }, [updateEdges]);
+
+  /** Scrolls the track horizontally only, so the page itself never jumps. */
+  const scrollTrackTo = (left: number) => {
+    trackRef.current?.scrollTo({ left, behavior: prefersReduced ? 'auto' : 'smooth' });
+  };
+
+  const step = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    const card = track?.querySelector('li');
+    if (!track || !card) return;
+    scrollTrackTo(track.scrollLeft + direction * (card.offsetWidth + 16));
+  };
+
+  const handleFilter = (next: SkillFilter) => {
+    setFilter(next);
+    const track = trackRef.current;
+    if (!track) return;
+    const card =
+      next === 'all' ? null : track.querySelector<HTMLElement>(`[data-category="${next}"]`);
+    const offset = card
+      ? card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft
+      : 0;
+    scrollTrackTo(offset);
+  };
 
   return (
     <section id="skills" className="scroll-mt-24 border-t border-border py-24 md:py-32">
@@ -27,16 +67,19 @@ export function SkillsSection() {
         </Reveal>
 
         <Reveal className="mt-12">
-          <CategoryFilter categories={skillCategories} active={filter} onChange={setFilter} />
+          <CategoryFilter categories={skillCategories} active={filter} onChange={handleFilter} />
         </Reveal>
 
         <p className="sr-only" aria-live="polite">
           {highlighted ? `Highlighting ${highlighted.title}` : ''}
         </p>
 
-        {/* Bento: 1 col on mobile, 2 on tablet, 4 on desktop; wide cards span 2. */}
+        {/* Carousel: ~1 card on mobile, 2 on tablet, 3 on desktop; snaps per card. */}
         <motion.ul
-          className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          ref={trackRef}
+          onScroll={updateEdges}
+          aria-label="Skill categories"
+          className="relative mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           variants={staggerContainer}
           initial={prefersReduced ? false : 'hidden'}
           whileInView="visible"
@@ -51,6 +94,25 @@ export function SkillsSection() {
             />
           ))}
         </motion.ul>
+        <div className="mt-4 flex justify-end gap-2">
+          {(
+            [
+              { direction: -1, label: 'Previous skills', Icon: ChevronLeft, enabled: canPrev },
+              { direction: 1, label: 'Next skills', Icon: ChevronRight, enabled: canNext },
+            ] as const
+          ).map(({ direction, label, Icon, enabled }) => (
+            <button
+              key={label}
+              type="button"
+              aria-label={label}
+              disabled={!enabled}
+              onClick={() => step(direction)}
+              className="grid size-9 place-items-center rounded-full border border-border text-fg-muted transition-colors duration-300 hover:border-border-strong hover:text-fg disabled:pointer-events-none disabled:opacity-40"
+            >
+              <Icon className="size-4" aria-hidden="true" />
+            </button>
+          ))}
+        </div>
         {/* Certifications & education — hairline card pair. */}
         <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
           <Reveal>

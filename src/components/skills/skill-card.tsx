@@ -10,7 +10,7 @@ import { SkillChip } from './skill-chip';
 type SkillCardProps = {
   category: SkillCategory;
   skills: Skill[];
-  /** False when another category is highlighted — the card dims instead of leaving the grid. */
+  /** False when another category is highlighted — the card dims instead of leaving the carousel. */
   active: boolean;
 };
 
@@ -21,11 +21,8 @@ export function SkillCard({ category, skills, active }: SkillCardProps) {
   return (
     <motion.li
       variants={staggerItem}
-      className={cn(
-        'relative min-w-0',
-        category.size === 'wide' && 'sm:col-span-2',
-        category.size === 'full' && 'sm:col-span-2 lg:col-span-4',
-      )}
+      data-category={category.id}
+      className="relative min-w-0 shrink-0 basis-[85%] snap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2rem)/3)]"
     >
       <article
         aria-labelledby={titleId}
@@ -50,10 +47,6 @@ export function SkillCard({ category, skills, active }: SkillCardProps) {
             {category.title}
           </h3>
         </header>
-
-        <p className="relative mt-3 text-sm leading-relaxed text-fg-muted">
-          {category.description}
-        </p>
 
         <ul className="relative mt-5 flex flex-wrap gap-2">
           {skills.map((skill) => (
